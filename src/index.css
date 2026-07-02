@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-joy-dark: #111111;
+  --color-joy-cream: #F8F5EF;
+  --color-joy-gold: #C8A46A;
+  --color-joy-white: #FFFFFF;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8A46A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B69259;
+}
+
+/* Base styles */
+html, body {
+  background-color: #111111;
+  color: #F8F5EF;
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Hide default cursor on desktop screens to support the custom cursor */
+@media (pointer: fine) {
+  html, body, a, button, select, input, textarea, [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #C8A46A;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              height 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              background-color 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              border-color 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0px;
+  font-weight: 700;
+  color: #111111;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.custom-cursor.hovering-link {
+  width: 64px;
+  height: 64px;
+  background-color: #C8A46A;
+  border-color: #C8A46A;
+  font-size: 8px;
+}
+
+.custom-cursor.hovering-text {
+  width: 64px;
+  height: 64px;
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  font-size: 8px;
+}
+
+/* Lenis smooth scrolling defaults */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* GSAP Horizontal Scroll Pin Styling */
+.horizontal-scroll-container {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 500vw; /* 5 panels of 100vw each */
+  height: 100vh;
+}
+
+.horizontal-panel {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+/* Grid & Glassmorphism Utilities */
+.glass-nav {
+  background: rgba(17, 17, 17, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200, 164, 106, 0.15);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Swiper overrides for customization */
+.swiper-pagination-bullet-active {
+  background: #C8A46A !important;
+}
+
+/* Tilt and Glow effect */
+.tilt-glow-container {
+  perspective: 1000px;
+}
+
+.tilt-glow-card {
+  transition: box-shadow 0.3s ease, transform 0.1s ease;
+}
+
+.tilt-glow-card:hover {
+  box-shadow: 0 0 40px rgba(200, 164, 106, 0.4);
+}
